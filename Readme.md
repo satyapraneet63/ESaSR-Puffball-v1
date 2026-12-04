@@ -51,8 +51,8 @@ Puffball v1 has five subsystems. The Arduino Uno R4 WiFi, pumps and valves sit o
 
 <div style="page-break-before: always"></div>
 <table><tr>
-<td><img src="assets/Fig2a.png" width="550"></td>
-<td><img src="assets/FIG1.jpeg" width="300"></td>
+<td><img src="assets/Fig2a.png" width="700"></td>
+<td><img src="assets/IMG_6116.JPG" width="700"></td>
 </tr></table>
 
 *Fig. 2: Left, the pneumatic layout: dotted lines are each valve's choice of manifold; solid lines are always connected. Each 3-way valve joins its leg to one manifold at a time and never closes. Right, the valves, pumps and Arduino on the bench. (first four-valve build, 16 Nov, H-bridge stage)*
