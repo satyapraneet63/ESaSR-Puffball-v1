@@ -111,7 +111,7 @@ int readSensor() {
 if (!squeezed && value > ON_THRESHOLD)  squeezed = true;
 if (squeezed  && value < OFF_THRESHOLD) squeezed = false;
 ```
-*Listing 1: Sensor reading and switching (from 04_SqueezeSqueak).*
+*Listing 1: Sensor reading and switching (from Testing/04_SqueezeSqueak).*
 
 At heart, this fabric is just a variable resistor, the same class as a force-sensitive resistor. It is versatile, but not something that gives an intelligent response. Any inference is left to the designer. I can measure how hard and how long the squeeze was, but not the location or nature of the touch. It is a solid baseline and more sensors would give a more holistic picture of the touch.
 RobotSweater (Si et al., 2023), a knitted skin that locates touch as well as measuring pressure, is my inspiration for expanding the scope of the fabric sensor.
