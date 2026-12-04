@@ -52,7 +52,7 @@ Puffball v1 has five subsystems. The Arduino Uno R4 WiFi, pumps and valves sit o
 <div style="page-break-before: always"></div>
 <table><tr>
 <td><img src="assets/Fig2a.png" width="550"></td>
-<td><img src="assets/Fig1.jpeg" width="300"></td>
+<td><img src="assets/FIG1.jpeg" width="300"></td>
 </tr></table>
 
 *Fig. 2: Left, the pneumatic layout: dotted lines are each valve's choice of manifold; solid lines are always connected. Each 3-way valve joins its leg to one manifold at a time and never closes. Right, the valves, pumps and Arduino on the bench. (first four-valve build, 16 Nov, H-bridge stage)*
@@ -60,13 +60,15 @@ Puffball v1 has five subsystems. The Arduino Uno R4 WiFi, pumps and valves sit o
 **Switching.** Each valve and pump is switched by an IRL540N MOSFET on the low side (Fig. 3). It is logic-level, so it switches fully on from the Arduino's 5 V output. Valves and pumps are coils, and a coil kicks back a voltage spike when it switches off, so each has a flyback diode across it to protect the MOSFET. The pull-down holds the gate off while the Arduino boots.
 
 <div style="page-break-before: always"></div>
-<img src="assets/Fig2.png" width="325">
+<table><tr>
+<td><img src="assets/Fig2.png" width="425"></td>
+<td><img src="assets/mosfet.jpeg" width="400"></td>
+</tr></table>
 
 *Fig. 3: One switching channel. Each of the six loads (valves on pins 13, 12, 11, 10. Inflate pump on pin 6. Deflate pump on pin 5) has its own MOSFET wired this way.*
 
 **Control.** The code is non-blocking: it uses millis() instead of delay(), so legs, pumps and sensors can run together. It is split into layers: Pump, Leg, Pneumatics, Behaviour and Gaits.
 
-<!-- [CHECK 4 Dec: Fig. 3 matches the board: diode stripe to +V, 220 Ω, 10 kΩ] -->
 ## 3. Key design decisions
 
 **Shared pumps.** Two pumps serve all four legs, with one valve per leg, which kept the parts count down. Started with two 4.5 V pumps. Later the inflate pump was switched for a 12 V pump. Resulting change inconclusive.
@@ -113,7 +115,7 @@ int readSensor() {
 if (!squeezed && value > ON_THRESHOLD)  squeezed = true;
 if (squeezed  && value < OFF_THRESHOLD) squeezed = false;
 ```
-*Listing 1: Sensor reading and switching (from Testing/04_SqueezeSqueak).*
+*Listing 1: Sensor reading and switching (from 04_SqueezeSqueak).*
 
 At heart, this fabric is just a variable resistor, the same class as a force-sensitive resistor. It is versatile, but not something that gives an intelligent response. Any inference is left to the designer. I can measure how hard and how long the squeeze was, but not the location or nature of the touch. It is a solid baseline and more sensors would give a more holistic picture of the touch.
 RobotSweater (Si et al., 2023), a knitted skin that locates touch as well as measuring pressure, is my inspiration for expanding the scope of the fabric sensor.
