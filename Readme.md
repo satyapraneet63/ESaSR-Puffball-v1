@@ -2,6 +2,8 @@
 
 Satya Praneet Challapilla · Group B · Embedded Systems and Soft Robotics · 2026/27
 
+Full code, test sketches, sensor logs and this report are also published at github repository:[ essr-puffball-v1](https://git.arts.ac.uk/s-challapilla0220261/essr-puffball-v1/)
+
 ## 1. Purpose and context
 
 Puffball v1 is a soft robot with a palm-sized body (an 80 mm ball), built as an outlet for cute aggression. It is characterised as a helpless, waddling victim. It has a fabric-on-foam dome on top, which is the squeeze interface, and four pneumatic silicone legs. People press, pinch and push the dome down, and it answers with a chirp. The feeling I want people to have is amusement and a little pity.
